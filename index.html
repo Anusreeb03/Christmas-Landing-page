@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Christmas Scene</title>
+
+<style>
+/* ---------- GENERAL ---------- */
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: #b30000;
+  font-family: Arial, sans-serif;
+}
+
+/* ---------- TITLE ---------- */
+h1 {
+  text-align: center;
+  color: white;
+  margin-top: 20px;
+}
+
+/* ---------- SCENE ---------- */
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- SNOWMAN & REINDEER ---------- */
+.characters {
+  position: absolute;
+  bottom: 120px;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  font-size: 100px;
+}
+
+/* ---------- SNOW GROUND ---------- */
+.snow-ground {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 120px;
+  background: white;
+  border-top-left-radius: 50% 30px;
+  border-top-right-radius: 50% 30px;
+}
+
+/* ---------- SNOWFLAKES ---------- */
+.snowflake {
+  position: absolute;
+  top: -10px;
+  color: white;
+  user-select: none;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+/* ---------- WISH POPUP ---------- */
+/* ---------- WISH POPUP ---------- */
+.wish-popup {
+  position: fixed;
+  left: 50%;
+  bottom: -200px;
+  transform: translateX(-50%);
+  font-size: 32px;
+  font-style: italic;
+  color: white;
+  text-align: center;
+  animation: slideUp 5s ease-in-out forwards;
+  text-shadow: 0 0 10px rgba(255,255,255,0.6);
+}
+
+/* Slide animation */
+@keyframes slideUp {
+  from {
+    bottom: -200px;
+  }
+  to {
+    bottom: 50%;
+    transform: translate(-50%, 50%);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🎄 Merry Christmas 🎄</h1>
+
+<div class="scene">
+  <div class="characters">
+    <div>⛄</div>
+    <div>🦌</div>
+  </div>
+
+  <div class="snow-ground"></div>
+</div>
+
+<!-- Wish Popup -->
+<div class="wish-popup">
+  ❄️ Wishing You Joy, Peace & Warmth This Christmas ❄️
+</div>
+
+<script>
+/* ---------- SNOWFALL EFFECT ---------- */
+function createSnowflake() {
+  const snowflake = document.createElement("div");
+  snowflake.classList.add("snowflake");
+  snowflake.innerHTML = "❄";
+
+  snowflake.style.left = Math.random() * window.innerWidth + "px";
+  snowflake.style.fontSize = Math.random() * 10 + 10 + "px";
+  snowflake.style.animationDuration = Math.random() * 3 + 2 + "s";
+
+  document.body.appendChild(snowflake);
+
+  setTimeout(() => {
+    snowflake.remove();
+  }, 5000);
+}
+
+setInterval(createSnowflake, 100);
+</script>
+
+</body>
+</html>
